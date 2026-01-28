@@ -1,0 +1,33 @@
+/* src/index.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Your custom button styles from the original file */
+body {
+    /* Added transition for smooth color change */
+    transition: background-color 0.3s ease;
+}
+.btn-disabled {
+    background-color: #9ca3af; /* gray-400 */
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+.btn-free {
+    background-color: #6b7280; /* gray-500 */
+}
+.btn-free:hover {
+    background-color: #4b5563; /* gray-600 */
+}
+.btn-premium {
+    background-color: #3b82f6; /* blue-500 */
+}
+.btn-premium:hover {
+    background-color: #2563eb; /* blue-600 */
+}
+.btn-higher {
+    background-color: #a855f7; /* purple-500 */
+}
+ .btn-higher:hover {
+    background-color: #9333ea; /* purple-600 */
+}
