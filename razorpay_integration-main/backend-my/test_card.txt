@@ -1,2 +1,0 @@
-Mastercard	2305 3242 5784 8228	Random CVV	Any future date
-Visa	4386 2894 0766 0153	Random CVV	Any future date

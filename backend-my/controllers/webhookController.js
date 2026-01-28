@@ -1,6 +1,7 @@
 // /backend/controllers/webhookController.js
 import crypto from 'crypto';
 import User from '../models/userModel.js';
+import WebhookEvent from '../models/webhookEventModel.js';
 
 export const handleRazorpayWebhook = async (req, res) => {
   const signature = req.headers['x-razorpay-signature'];
@@ -30,6 +31,18 @@ export const handleRazorpayWebhook = async (req, res) => {
   // --- Signature is valid, process event ---
   const event = req.body.event;
   const payload = req.body.payload;
+  const eventId = req.body.event_id || crypto.createHash('sha256').update(req.rawBody).digest('hex');
+
+  try {
+    await WebhookEvent.create({ eventId, event });
+  } catch (idempotencyError) {
+    if (idempotencyError?.code === 11000) {
+      console.warn(`Duplicate webhook ignored. eventId=${eventId}`);
+      return res.status(200).send('Duplicate webhook ignored.');
+    }
+    console.error('Idempotency check failed:', idempotencyError);
+    return res.status(500).send('Failed to record webhook.');
+  }
   console.log(`Webhook Received: ${event}`);
   
   try {
